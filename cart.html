@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f0f4f8;
+      padding: 2rem;
+      color: #111;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 2.5rem;
+      color: #222;
+    }
+
+    .back-button {
+      display: block;
+      margin: 0 auto 2rem;
+      width: fit-content;
+      background: #3b82f6;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .back-button:hover {
+      background: #2563eb;
+    }
+
+    .cart-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cart-table {
+      flex: 2;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      min-width: 600px;
+    }
+
+    .cart-summary {
+      flex: 1;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      min-width: 300px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #ddd;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    th {
+      background: #f7f7f7;
+      font-weight: 600;
+    }
+
+    .product-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .product-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 5px;
+    }
+
+    .btn {
+      background: #10b981;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .btn:hover {
+      background: #059669;
+    }
+
+    .btn-remove {
+      background: #ef4444;
+      padding: 6px 12px;
+      border-radius: 5px;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-remove:hover {
+      background: #dc2626;
+    }
+
+    .summary p {
+      font-size: 1rem;
+      margin: 0.5rem 0;
+    }
+
+    .summary .total {
+      font-weight: bold;
+      font-size: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .empty-cart {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #888;
+      padding: 2rem 0;
+    }
+
+    #bill-summary {
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 1rem;
+    }
+
+    .bill-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.75rem;
+    }
+
+    .bill-img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .bill-details {
+      flex: 1;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+ <body>
+
+  <h1>🛒 Your Cart</h1>
+  <a href="index.html" class="back-button">← Back to Home</a>
+
+  <div class="cart-container">
+    <div class="cart-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cart-body">
+          <!-- JavaScript will populate here -->
+        </tbody>
+      </table>
+      <div class="empty-cart" id="emptyMessage" style="display: none;">
+        Your cart is empty 😢
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h2>Summary</h2>
+    
+      <div id="user-info" style="margin-bottom: 15px; font-size: 14px;">
+        <strong>User:</strong> <span id="summary-username">Loading...</span><br>
+        <strong>Address:</strong> <span id="summary-address">Loading...</span>
+      </div>
+    
+      <div id="bill-summary"></div>
+    
+      <div class="summary">
+        <p>Subtotal: $<span id="subtotal">0.00</span></p>
+        <p class="total">Total: $<span id="total">0.00</span></p>
+      </div>
+    
+      <!-- <button class="btn" onclick="saveCartToServer()"> Save Cart</button> -->
+      <button id="checkoutBtn">✅ Checkout</button>
+      <a href="logoutuser.php" id="logoutBtn">Logout</a>
+
+    
+    </div>
+    
+  </div>
+<!-- <script>
+  document.getElementById("checkoutBtn").addEventListener("click", function () {
+  if (!isLoggedIn) {
+    alert("Please login to continue.");
+    window.location.href = "log1.html";
+  } else {
+    // Redirect to checkout form
+    window.location.href = "checkout_form.php";
+  }
+});
+
+  </script> -->
+  <script>
+    let cart = [];
+
+    function loadCart() {
+      cart = JSON.parse(localStorage.getItem('add-to-cart')) || [];
+      renderCart();
+    }
+
+    function updateQty(index, qty) {
+      cart[index].qty = parseInt(qty);
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const tbody = document.getElementById("cart-body");
+      const subtotalElem = document.getElementById("subtotal");
+      const totalElem = document.getElementById("total");
+      const emptyMessage = document.getElementById("emptyMessage");
+      const billSummary = document.getElementById("bill-summary");
+
+      tbody.innerHTML = "";
+      billSummary.innerHTML = "";
+
+      if (cart.length === 0) {
+        emptyMessage.style.display = "block";
+        subtotalElem.textContent = "0.00";
+        totalElem.textContent = "0.00";
+        return;
+      } else {
+        emptyMessage.style.display = "none";
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const sub = item.qty * item.price;
+        total += sub;
+
+        const imageSrc = item.img || 'https://via.placeholder.com/60'; // fallback if image missing
+
+        // Main cart table
+        tbody.innerHTML += `
+          <tr>
+            <td>
+              <div class="product-info">
+                <img src="${imageSrc}" alt="${item.name}" class="product-img">
+                <span>${item.name}</span>
+              </div>
+            </td>
+            <td>$${item.price.toFixed(2)}</td>
+            <td><input type="number" min="1" value="${item.qty}" onchange="updateQty(${index}, this.value)" /></td>
+            <td>$${sub.toFixed(2)}</td>
+            <td><button class="btn btn-remove" onclick="removeItem(${index})">Remove</button></td>
+          </tr>
+        `;
+
+        // Summary section
+        billSummary.innerHTML += `
+          <div class="bill-item">
+            <img src="${imageSrc}" alt="${item.name}" class="bill-img">
+            <div class="bill-details">
+              <div>${item.name}</div>
+              <div>Qty: ${item.qty}</div>
+              <div>$${sub.toFixed(2)}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      subtotalElem.textContent = total.toFixed(2);
+      totalElem.textContent = total.toFixed(2);
+      localStorage.setItem('add-to-cart', JSON.stringify(cart));
+    }
+
+    function checkout() {
+  const cart = JSON.parse(localStorage.getItem('add-to-cart')) || [];
+
+  if (cart.length === 0) {
+    alert("Cart is empty!");
+    return;
+  }
+
+  fetch('save_cart.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ cart: cart })
+  })
+  .then(res => res.text())
+  .then(response => {
+    alert("Order placed! " + response);
+    localStorage.removeItem('add-to-cart');
+    window.location.reload();
+  })
+  .catch(err => {
+    console.error("Checkout failed", err);
+    alert("Failed to place order.");
+  });
+}
+
+
+
+function fetchUser() {
+    fetch('get_user.php')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          document.getElementById('summary-username').textContent = data.username;
+          document.getElementById('summary-address').textContent = data.address;
+        } else {
+          alert("Please log in to access your cart.");
+          window.location.href = "log1.html";
+        }
+      })
+      .catch(error => {
+        console.error("Error fetching user:", error);
+        alert("Failed to fetch user data.");
+        window.location.href = "log1.html";
+      });
+  }
+
+  // Load both user and cart when page loads
+  window.onload = function () {
+    fetchUser();
+    loadCart();
+  };
+
+  document.getElementById("checkoutBtn").addEventListener("click", function () {
+        if (!isLoggedIn) {
+            alert("Please login to proceed with checkout.");
+            window.location.href = "log1.html"; // Redirect to login
+        } else {
+            // Proceed with saving cart or payment logic
+            saveCartAndCheckout(); // You can define this separately
+        }
+    });
+  </script>
+  <script>
+    function saveCartToServer() {
+      const cart = JSON.parse(localStorage.getItem('add-to-cart')) || [];
+  
+      if (cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+      }
+  
+      fetch('save_cart.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ cart: cart })
+      })
+      .then(response => response.text())
+      .then(data => {
+        alert("Cart saved to server: " + data);
+      })
+      .catch(error => {
+        console.error("Error saving cart:", error);
+        alert("Failed to save cart.");
+      });
+    }
+  </script>
+  <!-- <script>
+    let isLoggedIn = false;
+    
+    // Check session first
+    fetch("checksession.php")
+        .then((res) => res.json())
+        .then((data) => {
+            isLoggedIn = data.loggedIn;
+        });
+    
+    
+    function saveCartAndCheckout() {
+        let cart = JSON.parse(localStorage.getItem("add-to-cart")) || [];
+    
+        if (cart.length === 0) {
+            alert("Your cart is empty.");
+            return;
+        }
+    
+        fetch("save_cart.php", {
+            method: "POST",
+            body: JSON.stringify(cart),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        })
+            .then((res) => res.text())
+            .then((msg) => {
+                alert(msg);
+                // clear localStorage if you want
+                localStorage.removeItem("add-to-cart");
+                window.location.href = "index.html";
+            });
+    }
+    </script>
+     -->
+
+     <script>
+      let isLoggedIn = false;
+    
+      // Check session/login status
+      fetch("checksession.php")
+        .then((res) => res.json())
+        .then((data) => {
+          isLoggedIn = data.loggedIn;
+        })
+        .catch((err) => {
+          console.error("Failed to check session", err);
+        });
+    
+      // Main checkout button logic
+      document.getElementById("checkoutBtn").addEventListener("click", function () {
+        if (!isLoggedIn) {
+          alert("Please log in to place your order.");
+          window.location.href = "log1.html";
+          return;
+        }
+    
+        // Get cart from localStorage
+        const cart = JSON.parse(localStorage.getItem('add-to-cart') || '[]');
+        if (cart.length === 0) {
+          alert("Your cart is empty!");
+          return;
+        }
+    
+        // Send cart to backend (save_cart.php)
+        fetch("save_cart.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cart })
+        })
+        .then(res => res.text())
+        .then(response => {
+          console.log("Cart saved:", response);
+          // Redirect to checkout form after saving
+          window.location.href = "checkout_form.php";
+        })
+        .catch(err => {
+          console.error("Error saving cart:", err);
+          alert("Failed to save cart. Try again.");
+        });
+      });
+    </script>
+    
+
+
+
+  <script>
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+        window.location.href = "logoutuser.php"; // this will destroy PHP session
+        localStorage.removeItem("add-to-cart"); // optional: clear cart on logout
+    });
+</script>
+  <script>
+    document.getElementById("save-to-server").addEventListener("click", function () {
+      const cartItems = JSON.parse(localStorage.getItem('add-to-cart') || '[]');
+    
+      // Add default quantity if missing
+      const cartWithQuantity = cartItems.map(item => ({
+        ...item,
+        quantity: item.quantity || 1
+      }));
+    
+      fetch("save_cart.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(cartWithQuantity)
+      })
+        .then(response => response.text())
+        .then(data => {
+          alert("Cart saved to server: \n" + data);
+        })
+        .catch(err => {
+          alert("Error saving cart!");
+          console.error(err);
+        });
+    });
+    </script>
+    
+  <script>
+    function saveCartToServer() {
+      const cartItems = JSON.parse(localStorage.getItem('add-to-cart') || '[]');
+    
+      fetch('save_cart.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cartItems)
+      })
+      .then(response => response.text())
+      .then(data => {
+        alert("Cart saved to server: " + data);
+      })
+      .catch(err => {
+        alert("Error saving cart!");
+      });
+    }
+    </script>
+    
+  <script>
+    function displayUserInfo() {
+      fetch('get_user_info.php')
+        .then(res => res.json())
+        .then(data => {
+          if (data.loggedIn) {
+            document.getElementById("summary-username").textContent = data.username;
+            document.getElementById("summary-address").textContent = data.address;
+          } else {
+            document.getElementById("summary-username").textContent = "Please login";
+            document.getElementById("summary-address").textContent = "-";
+            // You can redirect to login if needed:
+            // window.location.href = 'log1.html';
+          }
+        })
+        .catch(error => {
+          console.error("Failed to fetch user info:", error);
+        });
+    }
+    
+    window.onload = () => {
+      loadCart();       // Your existing cart loader
+      displayUserInfo(); // Load user info from PHP session
+    };
+    </script>
+    <script>
+      document.getElementById("saveCartBtn").addEventListener("click", function () {
+          let cart = JSON.parse(localStorage.getItem("add-to-cart")) || [];
+      
+          if (cart.length === 0) {
+              alert("Your cart is empty! Nothing to save.");
+              return;
+          }
+      
+          fetch("save_cart.php", {
+              method: "POST",
+              body: JSON.stringify(cart),
+              headers: {
+                  "Content-Type": "application/json",
+              },
+          })
+          .then((res) => res.text())
+          .then((msg) => alert("Cart saved to server: " + msg));
+      });
+      </script>
+    
+  <script>
+  function getLoggedInUser() {
+    const user = localStorage.getItem('loggedInUser');
+    return user ? JSON.parse(user) : null;
+  }
+</script>
+
+
+
+  
+  
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Login & Registration Form</title>
+    <link rel="stylesheet" href="log2.css">
+</head>
+<body>
+    <div class="container">
+        <input type="checkbox" id="check">
+        <div class="login form">
+            <header>Login</header>
+            <form action="#">
+                <input type="text" placeholder="Enter your email">
+                <input type="password" placeholder="Enter your password">
+                <a href="#">Forgot password?</a>
+                <input type="button" class="button" value="Login">
+            </form>
+            <div class="signup">
+                <span class="signup">Don't have an account?
+                    <a href="register.html">Register</a>
+                </span>
+            </div>
+        </div>
+        <div class="registration form">
+            <header>Register</header>
+            <form action="#">
+                <input type="text" placeholder="Enter your email">
+                <input type="password" placeholder="Create a password">
+                <input type="password" placeholder="Confirm your password">
+                <input type="button" class="button" value="Register">
+            </form>
+            <div class="signup">
+                <span class="signup">Already have an account?
+                    <label for="check">Login</label>
+                </span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login Form</title>
+    <link rel="stylesheet" href="log2.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="login form">
+            <header>Login</header>
+            <form action="login10.php" method="POST">
+                <input type="text" name="email" placeholder="Enter your email" required>
+                <input type="password" name="password" placeholder="Enter your password" required>
+                <a href="forgetpass10.php">Forgot password?</a>
+                <input type="submit" class="button" value="Login">
+            </form>
+            <div class="signup">
+                <span class="signup">Don't have an account?
+                    <a href="register.html">Register</a>
+                </span>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+          e.preventDefault(); // prevent default form submission
+        
+          fetch('login10.php', {
+            method: 'POST',
+            body: new FormData(this),
+          })
+          .then(res => res.json())
+          .then(data => {
+            if (data.status === 'success') {
+              // Save user info to localStorage
+              localStorage.setItem('loggedInUser', JSON.stringify(data.user));
+              window.location.href = 'cart.html'; // redirect after login
+            } else {
+              alert('Invalid email or password.');
+            }
+          })
+          .catch(err => {
+            console.error('Login error:', err);
+            alert('Something went wrong.');
+          });
+        });
+        </script>
+        
+</body>
+</html>

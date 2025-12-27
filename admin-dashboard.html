@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f6f8fb;
+      color: #333;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background: #fff;
+      border-right: 1px solid #eee;
+      padding: 2rem 1rem;
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      animation: slideInLeft 0.6s ease;
+    }
+
+    .sidebar h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #00b894;
+      text-align: center;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #333;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #00cec9;
+      color: #fff;
+    }
+
+    .main {
+      margin-left: 250px;
+      padding: 2rem;
+      flex: 1;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .header input {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0984e3;
+    }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dashboard {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Row 1: Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.card p {
+  font-size: 1.5rem;
+  color: #2563eb;
+  margin-top: 0.5rem;
+}
+
+/* Row 2: Charts */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+canvas {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Control canvas size */
+.charts-grid canvas {
+  max-width: 100%;
+  height: 300px !important;
+  max-height: 300px;
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+  
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>Pixel Commerce</h2>
+    
+    <a href="admin_upload.php">NewUpload</a>
+    <a href="orders.php">Orders</a>
+    <a href="customers.php">Customers</a>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>Overview</h1>
+      <input type="text" placeholder="Search..." />
+    </div>
+
+    <div class="dashboard">
+      <!-- Row 1: Overview Cards -->
+      <div class="cards">
+        <div class="card">
+          <h3>Total Revenue</h3>
+          <p id="total-revenue">$0.00</p>
+        </div>
+        <div class="card">
+          <h3>Total Orders</h3>
+          <p id="total-orders">0</p>
+        </div>
+        <div class="card">
+          <h3>Total Customers</h3>
+          <p id="total-customers">0</p>
+        </div>
+        <div class="card">
+          <h3>Pending Deliveries</h3>
+          <p id="pending-deliveries">0</p>
+        </div>
+      </div>
+    
+      <!-- Row 2: Charts -->
+      <div class="charts-grid">
+        <canvas id="revenueBarChart"></canvas>
+       
+        <canvas id="dailyLineChart"></canvas>
+      </div>
+      <div>
+        
+    </div>
+    
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Fetch data using AJAX
+    fetch('get_dashboard_data.php')
+      .then(response => response.json())
+      .then(data => {
+        // Update the dashboard with the fetched data
+        document.getElementById('total-revenue').textContent = `$${data.total_revenue}`;
+        document.getElementById('total-orders').textContent = data.total_orders;
+        document.getElementById('total-customers').textContent = data.total_customers;
+        document.getElementById('pending-deliveries').textContent = data.pending_deliveries;
+      })
+      .catch(error => {
+        console.error('Error fetching data:', error);
+      });
+  </script>
+  <script>
+    // Bar Chart - Revenue over past 7 days
+    const revenueBar = new Chart(document.getElementById('revenueBarChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Revenue ($)',
+          data: [120, 200, 150, 300, 250, 400, 350],
+          backgroundColor: '#4f46e5'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Weekly Revenue'
+          }
+        }
+      }
+    });
+  
+    // Pie Chart - Sales by Category
+    const categoryPie = new Chart(document.getElementById('categoryPieChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Electronics', 'Clothing', 'Home', 'Beauty'],
+        datasets: [{
+          label: 'Sales',
+          data: [300, 200, 150, 100],
+          backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#ef4444']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Sales by Category'
+          }
+        }
+      }
+    });
+  
+    // Line Chart - Daily Order Trends
+    const dailyLine = new Chart(document.getElementById('dailyLineChart'), {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Orders',
+          data: [5, 8, 4, 10, 6, 12, 9],
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59, 130, 246, 0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Daily Orders'
+          }
+        }
+      }
+    });
+  </script>
+  
+</body>
+</html>

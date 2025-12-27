@@ -1,0 +1,366 @@
+🎨 General Styling
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 20px;
+  overflow-x: hidden;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 🔙 Back Button */
+.back-home {
+  background: #88dde5;
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  font-size: 16px;
+  margin: 20px auto; /* Centers the button horizontally */
+  display: block; /* Ensures it takes full width for centering */
+  text-align: center; /* Aligns text properly */
+  border-radius: 8px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease-in-out, background 0.3s ease-in-out;
+}
+
+.back-home:hover {
+  background: #064767;
+  transform: scale(1.05);
+}
+
+/* 📌 Header */
+.gallery-header {
+  text-align: center;
+  margin-bottom: 20px;
+  background: #a9deff;
+  animation: slideDown 0.6s ease-in-out;
+}
+
+/* Slide-down animation */
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+#category-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 📦 Gallery Grid */
+.gallery-grid {
+  display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); 
+  gap: 29px;
+  grid-template-columns: repeat(5, 1fr); 
+  max-width: 1000px;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-in-out forwards;
+  justify-content: center;
+}
+
+/* Fade-in with upward movement */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🛍️ Product Card */
+.product {
+  background: #cde8f0;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 270px;
+  text-align: center;
+  flex: 1 1 250px; /* Adjust width dynamically */
+  max-width: 280px; /* Set a max width */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 🖼️ Product Image */
+.product-image {
+  background: #e1ecf2;
+  padding: 12px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-image img {
+  width: 100%;
+  height: 200px; /* Adjust height as needed */
+  object-fit: cover; /* Ensures proper scaling */
+  border-radius: 8px;
+}
+
+.product:hover .product-image img {
+  transform: scale(1.05);
+}
+
+/* 🛒 Add to Cart Button */
+.add-to-cart {
+  background: #a9deff;
+  color: white;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out, background 0.3s ease-in-out;
+}
+
+.add-to-cart:hover {
+  background: #064767;
+  transform: scale(1.05);
+}
+/* 🛍️ View Cart Button */
+.btn-view-cart {
+  color: #4f46e5; /* indigo */
+  text-decoration: underline;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.btn-view-cart:hover {
+  color: #312e81;
+}
+
+/* 🔎 Modal Styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content {
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 12px;
+}
+
+/* 🖼️ Image Gallery */
+.main-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.main-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease-in-out;
+}
+
+.main-image img:hover {
+  transform: scale(1.03);
+}
+
+/* 🔄 Thumbnails */
+.thumbnails {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.thumbnails img {
+  width: 60px;
+  height: 50px;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform 0.3s ease-in-out, border 0.3s ease-in-out;
+}
+
+.thumbnails img:hover {
+  transform: scale(1.1);
+  border: 2px solid #87dde6;
+}
+
+
+
+
+
+
+
+
+
+
+
+.gallery-header {
+  text-align: center;
+  padding: 20px;
+  background: #a9cddf;
+  color: white;
+}
+
+.gallery-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gallery-container img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gallery-container img:hover {
+  transform: scale(1.05);
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 80%;
+  max-height: 80vh;
+  border-radius: 8px;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.gallery-container {
+  width: 60%;
+  margin: auto;
+  text-align: center;
+}
+.main-image {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.thumbnails {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.thumbnails img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.3s ease;
+  border-radius: 5px;
+}
+.thumbnails img:hover, .thumbnails img.active {
+  border: 2px solid #007BFF;
+  transform: scale(1.1);
+}
+.arrow {
+  cursor: pointer;
+  font-size: 24px;
+  padding: 5px;
+  background: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  margin: 10px;
+  transition: background 0.3s;
+}
+.arrow:hover {
+  background: #0056b3;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* Updated View Cart Button Style */
+.btn-view-cart {
+  background-color: #a9deff; /* matches the back-home or similar palette */
+  color: white;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out, background 0.3s ease-in-out;
+}
+
+.btn-view-cart:hover {
+  background-color: #064767;
+  transform: scale(1.05);
+}

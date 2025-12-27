@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f2f2f2, #e0f7fa);
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+  }
+  
+  .container {
+    text-align: center;
+    max-width: 1200px;
+    width: 100%;
+  }
+  
+  h1 {
+    margin-bottom: 2rem;
+    color: #333;
+    font-size: 2.5rem;
+  }
+  
+  .customer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+    perspective: 1000px;
+  }
+  
+  .card {
+    width: 100%;
+    height: 300px;
+    perspective: 1000px;
+  }
+  
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s ease;
+    transform-style: preserve-3d;
+  }
+  
+  .card:hover .card-inner {
+    transform: rotateY(180deg);
+  }
+  
+  .card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    overflow: hidden;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  
+  .card-front h2 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-top: 1rem;
+  }
+  
+  .card-back {
+    background: #00796b;
+    color: #fff;
+    transform: rotateY(180deg);
+  }
+  
+  .card-back h3 {
+    margin-bottom: 1rem;
+  }
+  
+  .card-back p {
+    margin: 0.2rem 0;
+  }
+  
+  /* Avatar */
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+    position: relative;
+  }
+  
+  /* Tooltip */
+  .avatar::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: -35px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 0.8rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+  }
+  
+  .avatar:hover::after {
+    opacity: 1;
+  }
+  
+  /* Gradient backgrounds for A-Z */
+  .bg-A { background: linear-gradient(135deg, #ff7e5f, #feb47b); }
+  .bg-B { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+  .bg-C { background: linear-gradient(135deg, #43cea2, #185a9d); }
+  .bg-D { background: linear-gradient(135deg, #f7971e, #ffd200); }
+  .bg-E { background: linear-gradient(135deg, #ff4e50, #f9d423); }
+  .bg-F { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+  .bg-G { background: linear-gradient(135deg, #f77062, #fe5196); }
+  .bg-H { background: linear-gradient(135deg, #0cebeb, #20e3b2); }
+  .bg-I { background: linear-gradient(135deg, #fc6076, #ff9a44); }
+  .bg-J { background: linear-gradient(135deg, #30cfd0, #330867); }
+  .bg-K { background: linear-gradient(135deg, #b92b27, #1565c0); }
+  .bg-L { background: linear-gradient(135deg, #00c9ff, #92fe9d); }
+  .bg-M { background: linear-gradient(135deg, #ff6a00, #ee0979); }
+  .bg-N { background: linear-gradient(135deg, #2193b0, #6dd5ed); }
+  .bg-O { background: linear-gradient(135deg, #e65c00, #f9d423); }
+  .bg-P { background: linear-gradient(135deg, #9d50bb, #6e48aa); }
+  .bg-Q { background: linear-gradient(135deg, #a8edea, #fed6e3); }
+  .bg-R { background: linear-gradient(135deg, #ff6e7f, #bfe9ff); }
+  .bg-S { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .bg-T { background: linear-gradient(135deg, #f7971e, #ffd200
+  

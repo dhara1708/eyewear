@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category Gallery</title>
+  <link rel="stylesheet" href="gallery.css">
+  <!-- <script defer src="gallery.js"></script> -->
+  <style>
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 20px;
+      max-width: 500px;
+      border-radius: 8px;
+      position: relative;
+    }
+    .modal img {
+      max-width: 100%;
+      height: auto;
+    }
+    .close {
+      color: #aaa;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+
+
+    
+  </style>
+</head>
+<body>
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal">
+    <span class="close" onclick="closeImageModal()">&times;</span>
+    <img class="modal-content" id="modalImg">
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeDetailModal()">&times;</span>
+      <img id="detailImage" src="" alt="Product">
+      <h2 id="detailName"></h2>
+      <p id="detailPrice"></p>
+      <p id="detailDesc"></p>
+      <button id="detailAddToCart" class="add-to-cart">Add to Cart</button>
+    </div>
+  </div>
+
+  <button onclick="window.location.href='index.html';" class="back-home">Back to Home</button>
+
+  <header class="gallery-header">
+    <h1 id="category-title">Gallery</h1>
+  </header>
+
+  <section class="gallery-container">
+    <h2>Sunglasses Collection</h2>
+    <div id="gallery" class="gallery-grid">
+      
+      <!-- Product 1 -->
+      <div class="product"
+    data-name="BlackEdge Vision"
+    data-price="9.00"
+    data-image="images/product-item2.jpg"
+    data-description="• Size: Standard Fit (Lens: 51mm, Bridge: 19mm, Temple: 140mm)
+    • Material: Durable Polycarbonate
+    • Frame Type: Sharp Square – Full Rim
+    • Lens: Clear Vision Reader Lenses
+    • Best For: Office & Daily Wear
+    • Style: Modern Minimalist
+    • Colors: Matte Black, Charcoal Gloss">
+
+        <img src="images/product-item2.jpg" alt="BlackEdge Vision" class="product-image">
+        <div class="product-info">
+          <h2>BlackEdge Vision</h2>
+          <p class="price">$9.00</p>
+          <p class="reviews">⭐⭐⭐⭐⭐ 2 Reviews</p>
+          <div class="color-swatches">
+            <span class="swatch" style="background-color: #c19a6b;"></span>
+            <span class="swatch" style="background-color: #a67b5b;"></span>
+          </div>
+          <button class="add-to-cart">ADD TO CART</button>
+          <button onclick="window.location.href='cart.html'" style="background-color: transparent; border: none; font-size: 24px; cursor: pointer; position: relative;">
+            🛒
+            <span id="cart-count" style="position: absolute; top: -5px; right: -10px; background: red; color: white; font-size: 12px; padding: 2px 6px; border-radius: 50%;">cart</span>
+          </button>
+        </div>
+      </div>
+
+
+
+
+      <div class="product"
+      data-name="Scarlet Frame"
+      data-price="9.00"
+      data-image="images/product-item3.jpg"
+      data-description="• Size: Medium Fit (Lens: 50mm, Bridge: 18mm, Temple: 138mm)
+      • Material: Lightweight Alloy
+      • Frame Type: Subtle Rectangle – Full Rim
+      • Lens: Anti-Fatigue Reader Lens
+      • Best For: Elegant Readers
+      • Style: Artistic Chic
+      • Colors: Red Copper, Cherry Black">
+  
+        <img src="images/product-item3.jpg" alt="Scarlet Frame" class="product-image">
+        <div class="product-info">
+          <h2>Scarlet Frame</h2>
+          <p class="price">$9.00</p>
+          <p class="reviews">⭐⭐⭐⭐⭐ 2 Reviews</p>
+          <div class="color-swatches">
+            <span class="swatch" style="background-color: #c19a6b;"></span>
+            <span class="swatch" style="background-color: #a67b5b;"></span>
+          </div>
+          <button class="add-to-cart">ADD TO CART</button>
+          <button onclick="window.location.href='cart.html'" style="background-color: transparent; border: none; font-size: 24px; cursor: pointer; position: relative;">
+            🛒
+            <span id="cart-count" style="position: absolute; top: -5px; right: -10px; background: red; color: white; font-size: 12px; padding: 2px 6px; border-radius: 50%;">cart</span>
+          </button>
+        </div>
+      </div>
+
+
+
+      <div class="product"
+    data-name="SunGlide Classic"
+    data-price="9.00"
+    data-image="images/ps1.jpeg"
+    data-description="• Size: Large Fit (Lens: 54mm, Bridge: 19mm, Temple: 145mm)
+    • Material: Flexible Nylon Frame
+    • Frame Type: Wayfarer Inspired
+    • Lens: Polarized Dark Tint – UV400
+    • Best For: Casual & Driving Use
+    • Style: Sporty and Bold
+    • Colors: Jet Black, Smoky Grey">
+
+
+        <img src="images/ps1.jpeg" alt="SunGlide Classic" class="product-image">
+        <div class="product-info">
+          <h2>SunGlide Classic</h2>
+          <p class="price">$9.00</p>
+          <p class="reviews">⭐⭐⭐⭐⭐ 2 Reviews</p>
+          <div class="color-swatches">
+            <span class="swatch" style="background-color: #c19a6b;"></span>
+            <span class="swatch" style="background-color: #a67b5b;"></span>
+          </div>
+          <button class="add-to-cart">ADD TO CART</button>
+          <button onclick="window.location.href='cart.html'" style="background-color: transparent; border: none; font-size: 24px; cursor: pointer; position: relative;">
+            🛒
+            <span id="cart-count" style="position: absolute; top: -5px; right: -10px; background: red; color: white; font-size: 12px; padding: 2px 6px; border-radius: 50%;">cart</span>
+          </button>
+        </div>
+      </div>
+
+
+
+      <div class="product"
+    data-name="LuxeShades"
+    data-price="9.00"
+    data-image="images/ps1.webp"
+    data-description="• Size: Oversized Fit (Lens: 56mm, Bridge: 18mm, Temple: 145mm)
+    • Material: Metal Frame with Acetate Tips
+    • Frame Type: Square Oversized Sunglasses
+    • Lens: Gradient UV400 Protection
+    • Best For: Statement Looks & Outings
+    • Style: Glam & Confident
+    • Colors: Gold Black, Blush Gold">
+
+
+        <img src="images/ps1.webp" alt="LuxeShades" class="product-image">
+        <div class="product-info">
+          <h2>LuxeShades</h2>
+          <p class="price">$9.00</p>
+          <p class="reviews">⭐⭐⭐⭐⭐ 2 Reviews</p>
+          <div class="color-swatches">
+            <span class="swatch" style="background-color: #c19a6b;"></span>
+            <span class="swatch" style="background-color: #a67b5b;"></span>
+          </div>
+          <button class="add-to-cart">ADD TO CART</button>
+          <button onclick="window.location.href='cart.html'" style="background-color: transparent; border: none; font-size: 24px; cursor: pointer; position: relative;">
+            🛒
+            <span id="cart-count" style="position: absolute; top: -5px; right: -10px; background: red; color: white; font-size: 12px; padding: 2px 6px; border-radius: 50%;">cart</span>
+          </button>
+        </div>
+      </div>
+
+
+      
+  
+      <!-- Product 2 -->
+      <div class="product"
+    data-name="Phantom Vision Pro"
+    data-price="10.00"
+    data-image="images/ps3.jpeg"
+    data-description="• Size: Medium Fit (Lens: 52mm, Bridge: 20mm, Temple: 140mm)
+    • Material: Matte Soft-Touch Resin
+    • Frame Type: Wraparound Sports Frame
+    • Lens: High Contrast Night Vision Coating
+    • Best For: Active Wear & Driving
+    • Style: Stealth & Utility
+    • Colors: Blackout, Stealth Charcoal">
+
+  
+                <img src="images/ps3.jpeg" alt="Phantom Vision Pro" class="product-image">
+        <div class="product-info">
+          <h2>Phantom Vision Pro</h2>
+          <p class="price">$9.00</p>
+          <p class="reviews">⭐⭐⭐⭐⭐ 3 Reviews</p>
+          <div class="color-swatches">
+            <span class="swatch" style="background-color: #d89475;"></span>
+            <span class="swatch" style="background-color: #b76e5a;"></span>
+          </div>
+          <button class="add-to-cart">ADD TO CART</button>
+          <button onclick="window.location.href='cart.html'" style="background-color: transparent; border: none; font-size: 24px; cursor: pointer; position: relative;">
+            🛒
+            <span id="cart-count" style="position: absolute; top: -5px; right: -10px; background: red; color: white; font-size: 12px; padding: 2px 6px; border-radius: 50%;">cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    
+
+
+
+
+
+    
+  </section>
+
+  <script>
+    function addToCart(product) {
+      let cart = JSON.parse(localStorage.getItem('add-to-cart')) || [];
+      const index = cart.findIndex(item => item.name === product.name);
+      if (index !== -1) {
+        cart[index].qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      localStorage.setItem('add-to-cart', JSON.stringify(cart));
+      alert(`${product.name} added to cart!`);
+    }
+
+    // Product image click opens detail modal
+    document.querySelectorAll('.product-image').forEach(img => {
+      img.addEventListener('click', function () {
+        const product = this.closest('.product');
+        const name = product.dataset.name;
+        const price = product.dataset.price;
+        const image = product.dataset.image;
+        const description = product.dataset.description;
+
+        document.getElementById('detailImage').src = image;
+        document.getElementById('detailName').innerText = name;
+        document.getElementById('detailPrice').innerText = `$${price}`;
+        document.getElementById('detailDesc').innerText = description;
+
+        document.getElementById('detailModal').style.display = 'block';
+
+        document.getElementById('detailAddToCart').onclick = function () {
+          addToCart({ name, price: parseFloat(price), img: image });
+          closeDetailModal();
+        };
+      });
+    });
+
+    // Attach "Add to Cart" buttons
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', function () {
+        const productCard = this.closest('.product');
+        const name = productCard.dataset.name;
+        const price = parseFloat(productCard.dataset.price);
+        const img = productCard.dataset.image;
+        addToCart({ name, price, img });
+      });
+    });
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').style.display = 'none';
+    }
+
+    function closeImageModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+
+    window.addEventListener("click", function (event) {
+      if (event.target === document.getElementById("detailModal")) closeDetailModal();
+      if (event.target === document.getElementById("imageModal")) closeImageModal();
+    });
+
+    // Handle broken images
+    document.querySelectorAll(".product-image").forEach(img => {
+      img.onerror = function () {
+        this.style.display = "none";
+      };
+    });
+  </script>
+</body>
+</html>
